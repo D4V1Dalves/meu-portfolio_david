@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { criarLuz } from './luz.js';
 import { Coroa } from './coroa.js';
-import { Chuva, geoGota, geoFerradura, geoCartao, faceCartao } from './objetos.js';
+import { Chuva, geoFerradura, geoCartao, faceCartao } from './objetos.js';
 
 const B = import.meta.env.BASE_URL, clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
 const sai = (v) => 1 - (1 - clamp(v, 0, 1)) ** 3;
@@ -33,9 +33,8 @@ export async function criarCena(cv, cvLuz, { reduzir }) {
   const pouco = innerWidth < 760, N = (n) => Math.round(n * (pouco ? 0.55 : 1));
   const metal = (c, ro) => new THREE.MeshStandardMaterial({ color: c, metalness: 1, roughness: ro });
   const chuvas = {
-    irriga: new Chuva(cena, geoGota(), new THREE.MeshPhysicalMaterial({ roughness: 0.02, metalness: 0.25, clearcoat: 1, transparent: true, opacity: 0.72, envMapIntensity: 2.2 }), { n: N(22), queda: 1.5, tam: [0.08, 0.36], semente: 11, reto: true, cores: ['#1fb9a6', '#0b6f68', '#58d8cb'] }),
-    nogueira: new Chuva(cena, geoFerradura(), metal('#ffffff', 0.32), { n: N(10), queda: 0.42, tam: [0.22, 0.55], semente: 5, cores: ['#d08a3c', '#8a4a1c', '#e8c08a'] }),
-    fuel: new Chuva(cena, geoCartao(), new THREE.MeshPhysicalMaterial({ map: faceCartao(), roughness: 0.35, clearcoat: 0.6 }), { n: N(9), queda: 0.35, tam: [0.3, 0.55], semente: 9, cores: ['#ffffff', '#4d7dff', '#a9c4ff', '#ffffff', '#1d49e0'] }),
+    nogueira: new Chuva(cena, geoFerradura(), metal('#ffffff', 0.32), { n: N(5), queda: 0.42, tam: [0.22, 0.55], semente: 5, cores: ['#d08a3c', '#8a4a1c', '#e8c08a'] }),
+    fuel: new Chuva(cena, geoCartao(), new THREE.MeshPhysicalMaterial({ map: faceCartao(), roughness: 0.35, clearcoat: 0.6 }), { n: N(5), queda: 0.35, tam: [0.3, 0.55], semente: 9, cores: ['#ffffff', '#4d7dff', '#a9c4ff', '#ffffff', '#1d49e0'] }),
   };
 
   const lata = new THREE.Group(), giro = new THREE.Group(); lata.add(giro); cena.add(lata); lata.visible = false;

@@ -7,10 +7,6 @@ const extr = (forma, p = 0.1, b = 0.04) => {
 };
 const elipse = (x, y, a, b) => { const p = new THREE.Path(); p.absellipse(x, y, a, b, 0, Math.PI * 2); return p; };
 
-export function geoGota() {
-  const pts = []; for (let i = 0; i <= 40; i++) { const a = (i / 40) * Math.PI; pts.push(new THREE.Vector2(Math.max(0, Math.sin(a) * Math.pow(Math.sin(a / 2), 1.5) * 0.78), Math.cos(a))); }
-  return new THREE.LatheGeometry(pts.reverse(), 40);
-}
 export function geoFerradura() {
   const s = new THREE.Shape(), a0 = -1.05, a1 = Math.PI + 1.05;
   s.absellipse(0, 0, 0.92, 1.05, a0, a1, false); s.absellipse(0, 0, 0.56, 0.72, a1, a0, true); s.closePath();
@@ -30,8 +26,8 @@ export const geoCartao = () => new RoundedBoxGeometry(1.5, 0.95, 0.09, 4, 0.07);
 const sorte = (s) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 
 export class Chuva {
-  constructor(cena, geo, mat, { n, queda = 0.4, tam = [0.25, 0.6], prof = [-5, 2], cores = ['#fff'], semente = 7, reto = false }) {
-    Object.assign(this, { n, queda, reto, forca: 0, dy: 0 });
+  constructor(cena, geo, mat, { n, queda = 0.4, tam = [0.25, 0.6], prof = [-5, 2], cores = ['#fff'], semente = 7 }) {
+    Object.assign(this, { n, queda, forca: 0, dy: 0 });
     this.malha = new THREE.InstancedMesh(geo, mat, n); this.malha.frustumCulled = false; cena.add(this.malha);
     const r = sorte(semente), cs = cores.map((c) => new THREE.Color(c));
     this.itens = Array.from({ length: n }, (_, i) => {
@@ -48,7 +44,7 @@ export class Chuva {
       const k = (camZ - it.z) / camZ, H = meia.h * k + 1;
       let y = it.uy * H - t * this.queda * it.v; y = ((((y + H) % (2 * H)) + 2 * H) % (2 * H)) - H;
       p.set(it.ux * meia.w * k + Math.sin(t * 0.4 + it.f) * 0.25, y, it.z);
-      q.setFromAxisAngle(this.reto ? V.cima : it.eixo, t * it.vg + it.f); if (!this.reto) q.multiply(it.q0);
+      q.setFromAxisAngle(it.eixo, t * it.vg + it.f); q.multiply(it.q0);
       const esc = it.s * (this.escala || 1);
       tmp.copy(p).sub(alvo); tmp.z = 0; tmp.y += this.dy; const d = tmp.length();
       if (d < 2.2 && it.z > -3) { it.e.lerp(tmp.normalize().multiplyScalar((1 - d / 2.2) * 1.7), 0.13); it.w.add(tmp.set(-it.e.y, it.e.x, 0).multiplyScalar(dt * 9)); }
@@ -61,5 +57,4 @@ export class Chuva {
     this.malha.instanceMatrix.needsUpdate = true;
   }
 }
-const V = { p: new THREE.Vector3(), tmp: new THREE.Vector3(), s: new THREE.Vector3(), q: new THREE.Quaternion(), qr: new THREE.Quaternion(), m: new THREE.Matrix4(),
-  cima: new THREE.Vector3(0, 1, 0) };
+const V = { p: new THREE.Vector3(), tmp: new THREE.Vector3(), s: new THREE.Vector3(), q: new THREE.Quaternion(), qr: new THREE.Quaternion(), m: new THREE.Matrix4() };

@@ -8,6 +8,7 @@ import '@fontsource/abril-fatface/400.css';
 import '@fontsource/bagel-fat-one/400.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
+import { criarChuva } from './chuva.js';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -69,6 +70,8 @@ function trocar(L) {
 const GRUPOS = [['Laravel', 'MySQL', 'Redis', 'Docker', 'Nginx', 'Linux'], ['Git', 'GitHub Actions', 'Sentry', 'Postman', 'Wireshark', 'Power BI']];
 const VISUAL = ['font:850 1em var(--ener);font-stretch:140%', 'font:700 1.12em/1 var(--gotica)', 'font:400 .9em Rye', 'font:700 .86em Silkscreen', 'font:400 .98em "Abril Fatface"', 'font:400 1em "Bagel Fat One"'];
 const fitas = $$('.fita').map((f, k) => { const h = GRUPOS[k].map((n, i) => `<span style='${VISUAL[(i + k * 2) % 6]}'>${n}</span>`).join(''); f.innerHTML = `<div>${h}</div>`.repeat(4); return { p: $$('div', f), x: 0, d: k ? 1 : -1 }; });
+
+if (!reduzir) criarChuva($('#irriga'));
 
 const ac = $('.acende'); ac.innerHTML = ac.textContent.split(' ').map((p) => `<span>${p}</span>`).join(' '); const palavras = $$('span', ac);
 
