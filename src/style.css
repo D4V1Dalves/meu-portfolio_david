@@ -72,13 +72,15 @@ section{position:relative}
 .fita--2{top:49vh;background:var(--gelo);color:#000;transform:rotate(4deg);z-index:0}
 .ferramentas__texto{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,6vw,100px);position:relative;z-index:2;font-size:clamp(1.1rem,1.6vw,1.6rem);line-height:1.42;margin-top:62vh}
 
-.contato{min-height:100vh;min-height:100svh;padding:16vh var(--m) var(--m);display:flex;flex-direction:column;justify-content:space-between;gap:60px}
-.contato .titulo{position:relative;z-index:2}
-.contato .titulo>span+span{margin-left:0}
+.contato{min-height:100vh;min-height:100svh;display:grid;place-items:center;--lx:50%;--ly:20%}
+.chamada{position:relative;z-index:2;text-align:center;display:grid;justify-items:center;gap:clamp(18px,3vh,34px);padding:6vh 6vw;
+-webkit-mask-image:radial-gradient(circle max(24vw,230px) at var(--lx) var(--ly),#000 15%,rgba(0,0,0,.62) 100%);mask-image:radial-gradient(circle max(24vw,230px) at var(--lx) var(--ly),#000 15%,rgba(0,0,0,.62) 100%)}
+.contato .titulo{font-size:clamp(2.2rem,min(6.6vw,11.4vh),8.4rem)}
+.contato .titulo>span,.contato .titulo>span+span{margin-inline:auto}
 .gelo{font-family:var(--gotica);font-weight:700;font-size:1.25em;line-height:.9;letter-spacing:-.02em}
-.contato__pe{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;position:relative;z-index:2}
-.email{font:650 clamp(1.25rem,2.9vw,3rem)/1.2 var(--ener);font-stretch:90%;text-decoration-thickness:2px;text-underline-offset:.2em}
-.email:hover{color:var(--gelo)}
+.email{font:650 clamp(1.05rem,min(1.9vw,3.3vh),2.1rem)/1.3 var(--ener);font-stretch:90%;text-decoration-thickness:2px;text-underline-offset:.25em}
+.email:hover{color:#fff;text-decoration-thickness:4px}
+.contato__pe{position:absolute;z-index:2;inset:auto var(--m) var(--m);display:flex;justify-content:space-between;gap:20px}
 
 @media(max-width:760px){
  header>a{display:none}nav{width:100%;justify-content:space-between}
@@ -91,6 +93,7 @@ section{position:relative}
  .projeto--fuel .tela{width:auto}.marca{bottom:29%}.marca--irriga{font-size:25vw}.marca--nogueira{font-size:15.5vw}.marca--fuel{font-size:20vw}
  .ficha,.projeto--inv .ficha{flex-direction:column;align-items:flex-start}
  .ferramentas__texto{grid-template-columns:1fr}
- .titulo{font-size:11.4vw}
+ .titulo{font-size:11.4vw}.contato .titulo{font-size:9.4vw}.email{font-size:4.1vw}
+ .contato__pe{flex-direction:column;align-items:center;gap:2px;font-size:.95rem}
 }
 @media(prefers-reduced-motion:reduce){[data-barra]>span{clip-path:none}[data-barra]>span::after{display:none}.acende span{opacity:1!important}}

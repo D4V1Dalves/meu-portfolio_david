@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { criarLuz } from './luz.js';
+import { Coroa } from './coroa.js';
 import { Chuva, geoGota, geoFerradura, geoCartao, faceCartao } from './objetos.js';
 
 const B = import.meta.env.BASE_URL, clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
@@ -9,7 +10,7 @@ const sai = (v) => 1 - (1 - clamp(v, 0, 1)) ** 3;
 const LUZ = {
   inicio: [0.30, 0.36, 0.42, 0.30, 0, 1.5], energia: [0.34, 0.38, 0.42, 1.0, 0, 0.8], sobre: [0.16, 0.24, 0.30, 0.22, -0.3, 1.2],
   irriga: [0.0, 0.62, 0.55, 0.32, 0.22, 1.5], nogueira: [0.85, 0.36, 0.07, 0.34, -0.22, 1.5], fuel: [0.06, 0.24, 1.0, 0.34, 0.2, 1.4],
-  ferramentas: [0.26, 0.42, 0.50, 0.2, 0, 1.8], contato: [0.34, 0.40, 0.46, 0.95, 0.24, 0.85],
+  ferramentas: [0.26, 0.42, 0.50, 0.2, 0, 1.8], contato: [0.13, 0.16, 0.19, 0.08, 0, 1.6],
 };
 
 function estudio(renderer) {
@@ -47,8 +48,9 @@ export async function criarCena(cv, cvLuz, { reduzir }) {
   const mats = [metal('#d5dbe0', 0.24), new THREE.MeshPhysicalMaterial({ map: rot, metalness: 0.45, roughness: 0.33, clearcoat: 0.7, clearcoatRoughness: 0.18 }), new THREE.MeshStandardMaterial({ map: topo, metalness: 0.7, roughness: 0.3 })];
   g.scene.traverse((m) => { if (m.isMesh) m.material = mats[+m.name.slice(-1)]; }); giro.add(g.scene);
 
-  const meia = { w: 5, h: 3.75 };
-  const medir = () => { r.setPixelRatio(Math.min(devicePixelRatio, pouco ? 1.5 : 1.75)); r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); meia.h = Math.tan(THREE.MathUtils.degToRad(15)) * 14; meia.w = meia.h * cam.aspect; };
+  const meia = { w: 5, h: 3.75 }, coroa = new Coroa(cena), secao = el.contato, chamada = secao.querySelector('.chamada'), ndc = new THREE.Vector3();
+  const medir = () => { r.setPixelRatio(Math.min(devicePixelRatio, pouco ? 1.5 : 1.75)); r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); meia.h = Math.tan(THREE.MathUtils.degToRad(15)) * 14; meia.w = meia.h * cam.aspect;
+    const estr = meia.w < 3; coroa.montar(estr ? meia.w * 0.8 : Math.min(meia.w * 0.7, 4.3), estr ? 1.75 : 2.95, estr ? 0.56 : 1); };
   medir(); addEventListener('resize', medir);
 
   const mouse = new THREE.Vector2(9, 9), sv = new THREE.Vector2(), alvo = new THREE.Vector3(99, 99, 0), raio = new THREE.Raycaster(), plano = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
@@ -77,22 +79,22 @@ export async function criarCena(cv, cvLuz, { reduzir }) {
     const fora = Math.abs(mouse.x) > 1; sv.x = lerp(sv.x, fora ? 0 : mouse.x, 0.05); sv.y = lerp(sv.y, fora ? 0 : mouse.y, 0.05);
     if (!reduzir) { cam.position.x = sv.x * 0.45; cam.position.y = sv.y * 0.25; } cam.lookAt(0, 0, 0);
     raio.setFromCamera(mouse, cam); raio.ray.intersectPlane(plano, alvo);
-    luz(t, est, sv.x, sv.y);
+    const ct = info.contato;
+    chave.intensity = lerp(2.6, 0.12, ct.v); cor.intensity = lerp(5, 0.5, ct.v);
+    coroa.passo(t, dt, { v: ct.v, y: (-ct.d / vh) * meia.h * 2, cresce: reduzir ? 1 : ct.v, alvo, fora, meia });
+    ndc.copy(coroa.luz.position).setZ(0).project(cam);
+    if (ct.v > 0) { const q = chamada.getBoundingClientRect(); secao.style.setProperty('--lx', `${(ndc.x + 1) * innerWidth / 2 - q.left}px`); secao.style.setProperty('--ly', `${(1 - ndc.y) * vh / 2 - q.top}px`); }
+    luz(t, est, sv.x, sv.y, (ndc.x + 1) / 2, (ndc.y + 1) / 2, ct.v);
     for (const k in chuvas) { const c = chuvas[k], i = info[k]; c.forca = Math.min(1, i.v * 1.8); c.escala = meia.w < 3 ? 0.68 : 1; c.dy = (-i.d / vh) * meia.h * 2 * 0.75; c.passo(t, dt, alvo, meia, 14); }
 
-    const c = info.contato, naE = info.energia.v > c.v && info.energia.v > 0, estr = meia.w < 3;
-    lata.visible = info.energia.v > 0 || c.v > 0;
-    if (naE) {
+    lata.visible = info.energia.v > 0;
+    if (lata.visible) {
       const sobe = sai(pe / 0.3);
       lata.position.set(0, lerp(-meia.h * 2.1, -0.05, sobe) - (Math.min(0, info.energia.d) / vh) * meia.h * 2, 0);
-      lata.scale.setScalar(estr ? 1.75 : lerp(2.35, 2.75, pe)); lata.rotation.set(0.16 - pe * 0.1, 0, lerp(-0.34, 0.2, sai(pe * 1.1)));
+      lata.scale.setScalar(meia.w < 3 ? 1.75 : lerp(2.35, 2.75, pe)); lata.rotation.set(0.16 - pe * 0.1, 0, lerp(-0.34, 0.2, sai(pe * 1.1)));
       giro.rotation.y = (pe - 0.4) * Math.PI * 5;
-    } else {
-      const e = 1 - clamp(c.d / vh, 0, 1);
-      lata.position.set(estr ? 0.55 : meia.w * 0.46, lerp(-meia.h * 2.2, estr ? -0.7 : -0.1, sai(e)), 0);
-      lata.scale.setScalar(estr ? 1.35 : 2.35); lata.rotation.set(0.2, 0, -0.3); giro.rotation.y = (e - 1) * 6 + Math.sin(t * 0.5) * 0.25;
+      if (!fora && !reduzir) { lata.rotation.x -= sv.y * 0.12; giro.rotation.y += sv.x * 0.25; }
     }
-    if (!fora && !reduzir) { lata.rotation.x -= sv.y * 0.12; giro.rotation.y += sv.x * 0.25; }
     r.render(cena, cam);
   }
   r.setAnimationLoop(quadro);
