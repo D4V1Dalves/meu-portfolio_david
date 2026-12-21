@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>David Azevedo Alves, desenvolvedor front-end e back-end</title>
+<meta name="description" content="Portfólio de David Azevedo Alves, desenvolvedor front-end e back-end em Presidente Prudente, SP. Disponível para emprego e freela.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32'/><path d='M8 5h8q9 0 9 11t-9 11H8zM14 10v12q5 0 5-6t-5-6' fill='white'/></svg>">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="luz" aria-hidden="true"></canvas>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<header>
+  <a href="#inicio">David Azevedo Alves</a>
+  <nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#ferramentas">Ferramentas</a><a href="#contato">Contato</a></nav>
+</header>
+
+<main>
+  <section id="inicio" class="inicio">
+    <h1 class="nome" aria-label="David"></h1>
+    <div class="inicio__pe">
+      <p class="grande" data-barra><span>O que eu ainda não sei, aprendo.</span></p>
+      <p data-barra><span>Desenvolvedor front-end e back-end<br>Presidente Prudente, SP</span></p>
+    </div>
+  </section>
+
+  <section id="energia" class="energia">
+    <div class="preso">
+      <h2 class="sr">Funciono à base de energético e fé em Deus</h2>
+      <div class="fase fase--a" aria-hidden="true">
+        <span class="apoio" data-faixas="manual">Funciono à base de</span>
+        <span class="energetico" data-faixas="manual">energético</span>
+      </div>
+      <div class="fase fase--b" aria-hidden="true">
+        <span class="gotica" data-faixas="manual">e fé em</span>
+        <span class="gotica" data-faixas="manual">Deus</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="sobre">
+    <h2 class="titulo"><span data-faixas data-par="-.10">Só paro</span><span data-faixas data-par=".06" class="gelo">quando fica bom</span></h2>
+    <p class="acende">Sou um dev jovem, terminando o ensino médio técnico e já com lojas e sistemas no ar. Não desisto enquanto o resultado não agrada, e cada projeto me ensina o que eu não sabia no anterior.</p>
+  </section>
+
+  <div id="projetos"></div>
+  <section id="irriga" class="projeto">
+    <div class="preso">
+      <a class="tela" href="https://irrigashop.com.br" target="_blank" rel="noopener"><img src="/img/irriga.webp" width="1800" height="1135" alt="Página inicial da loja Irriga Shop com banner de aspersor e categorias de produtos"></a>
+      <h2 class="marca marca--irriga"><span data-faixas>Irriga</span><span data-faixas>Shop</span></h2>
+    </div>
+    <div class="preso capa"><div class="ficha"><p data-barra><span>Loja online de sistemas e equipamentos de irrigação.</span></p><a class="botao" href="https://irrigashop.com.br" target="_blank" rel="noopener">Visitar a loja</a></div></div>
+  </section>
+  <section id="nogueira" class="projeto projeto--inv">
+    <div class="preso">
+      <a class="tela" href="https://nogueirawestern.com.br" target="_blank" rel="noopener"><img src="/img/nogueira.webp" width="1280" height="800" alt="Página da loja Nogueira Western com banner de chapéus"></a>
+      <h2 class="marca marca--nogueira"><span data-faixas>Nogueira</span><span data-faixas>Western</span></h2>
+    </div>
+    <div class="preso capa"><div class="ficha"><p data-barra><span>Loja online de moda country, botas e acessórios.</span></p><a class="botao" href="https://nogueirawestern.com.br" target="_blank" rel="noopener">Visitar a loja</a></div></div>
+  </section>
+  <section id="fuel" class="projeto projeto--fuel">
+    <div class="preso">
+      <div class="tela"><img src="/img/fuel.webp" width="2000" height="841" alt="Painel do FuelBoard com itens em andamento, distribuição por status e atividade recente"></div>
+      <h2 class="marca marca--fuel"><span data-faixas>Fuel</span><span data-faixas>Board</span></h2>
+    </div>
+    <div class="preso capa"><div class="ficha"><p data-barra><span>Sistema interno da Agência Fuel, feito em codesenvolvimento. O acesso é só para a equipe.</span></p></div></div>
+  </section>
+
+  <section id="ferramentas" class="ferramentas">
+    <h2 class="sr">Ferramentas</h2>
+    <div class="fita fita--1" aria-hidden="true"></div>
+    <div class="fita fita--2" aria-hidden="true"></div>
+    <div class="ferramentas__texto">
+      <p>Laravel, Composer, MySQL e Redis no back-end. Docker, Nginx, Linux e GitHub Actions para colocar no ar. Git, Postman, Sentry, Wireshark, Jira e Power BI no dia a dia.</p>
+      <p>Uso IA com alta competência, do rascunho à revisão. Inglês intermediário superior.</p>
+    </div>
+  </section>
+
+  <section id="contato" class="contato">
+    <h2 class="titulo"><span data-faixas>Abre uma</span><span data-faixas class="gelo">e me chama</span></h2>
+    <div class="contato__pe">
+      <a class="email" href="mailto:daviaze0484@gmail.com">daviaze0484@gmail.com</a>
+      <p>Emprego ou freela. CLT ou PJ.<br>Remoto, híbrido ou presencial.</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
