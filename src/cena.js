@@ -50,7 +50,7 @@ export async function criarCena(cv, cvLuz, { reduzir }) {
 
   const meia = { w: 5, h: 3.75 }, coroa = new Coroa(cena), secao = el.contato, chamada = secao.querySelector('.chamada'), ndc = new THREE.Vector3();
   const medir = () => { r.setPixelRatio(Math.min(devicePixelRatio, pouco ? 1.5 : 1.75)); r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); meia.h = Math.tan(THREE.MathUtils.degToRad(15)) * 14; meia.w = meia.h * cam.aspect;
-    const estr = meia.w < 3; coroa.montar(estr ? meia.w * 0.8 : Math.min(meia.w * 0.7, 4.3), estr ? 1.75 : 2.95, estr ? 0.56 : 1); };
+    const estr = meia.w < 3; const quadrada = !estr && cam.aspect < 1.25; coroa.montar(estr ? meia.w * 0.8 : Math.min(meia.w * 0.7, 4.3), estr ? 1.75 : quadrada ? 2.3 : 2.95, estr ? 0.56 : quadrada ? 0.72 : 1); };
   medir(); addEventListener('resize', medir);
 
   const mouse = new THREE.Vector2(9, 9), sv = new THREE.Vector2(), alvo = new THREE.Vector3(99, 99, 0), raio = new THREE.Raycaster(), plano = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
