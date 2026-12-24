@@ -1,0 +1,109 @@
+/* Arko 'In Tower em miniatura: a cena em pixel art sangra na largura, a mesa de controle fica embaixo. */
+.arco{--arco-ouro:#ffd48a;--arco-branco:#f3f6f8;--arco-prata:#a7b1ba;--arco-gelo:#7fd6f5;--arco-mola:cubic-bezier(.16,1,.3,1);
+--arco-margem:clamp(18px,3.2vw,52px);--arco-gotica:'Grenze Gotisch Variable',serif;--arco-texto:'Instrument Sans Variable',system-ui,sans-serif;
+container-type:inline-size;position:relative;color:var(--arco-branco);font-family:var(--arco-texto)}
+.arco *,.arco *::before,.arco *::after{box-sizing:border-box}
+.arco :focus-visible{outline:3px solid var(--arco-gelo);outline-offset:5px}
+.arco__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Cena ---------- */
+.arco__cena{position:relative;height:clamp(270px,46vh,104cqw);height:clamp(270px,46svh,104cqw);overflow:hidden;touch-action:pan-y;
+-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.arco__tela{display:block;image-rendering:crisp-edges;image-rendering:pixelated;cursor:crosshair;touch-action:pan-y}
+.arco__cena[data-alca=b] .arco__tela{cursor:ns-resize}
+.arco__cena.arco--arrastando .arco__tela{cursor:grabbing}
+
+.arco__lista{position:absolute;z-index:1;top:clamp(8px,1.7cqw,26px);right:var(--arco-margem);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.15em .95em;
+margin:0;padding:0;list-style:none;font:600 clamp(1rem,1.6cqw,1.45rem)/1.1 var(--arco-gotica);color:rgba(243,246,248,.46);
+text-shadow:0 1px 0 #000,0 0 14px rgba(0,0,0,.9);pointer-events:none}
+.arco__lista li{position:relative;transition:color .5s}
+.arco__lista li::after{content:'';position:absolute;left:-.12em;right:-.12em;top:.6em;height:2px;background:var(--arco-ouro);box-shadow:0 1px 0 #000;
+transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--arco-mola)}
+.arco__lista .arco__agora{color:var(--arco-branco)}
+.arco__lista .arco__caiu{color:rgba(243,246,248,.34)}
+.arco__lista .arco__caiu::after{transform:scaleX(1)}
+
+.arco__vitoria{position:absolute;z-index:1;left:var(--arco-margem);right:var(--arco-margem);top:50%;translate:0 -54%;margin:0;
+font:800 clamp(3rem,10.4cqw,12rem)/.9 var(--arco-gotica);letter-spacing:-.01em;color:var(--arco-ouro);text-shadow:0 .035em 0 #000;pointer-events:none}
+
+/* ---------- Texto que troca em faixas ---------- */
+.arco__tiras{display:block;position:relative;clip-path:inset(-40% 0)}
+.arco__tira{display:block;will-change:transform}
+.arco__tira+.arco__tira{position:absolute;inset:0}
+.arco__inteiro .arco__tira:first-child{clip-path:none!important}
+.arco__inteiro .arco__tira+.arco__tira{visibility:hidden}
+
+/* ---------- Mesa de controle ---------- */
+.arco__mesa{display:grid;gap:clamp(14px,4cqw,26px);padding:clamp(14px,3cqw,34px) var(--arco-margem) clamp(28px,4cqw,56px)}
+.arco__leitura{display:grid;gap:clamp(6px,1.1cqw,16px);align-content:start;min-width:0}
+.arco__conta{margin:0;font:700 clamp(2.6rem,13cqw,4.4rem)/.95 var(--arco-gotica);letter-spacing:-.012em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.arco__termo{transition:opacity .35s}
+.arco[data-mexendo=a] .arco__termo--b,.arco[data-mexendo=b] .arco__termo--a,.arco[data-mexendo=b] .arco__termo--x{opacity:.42}
+.arco__fala{margin:0;min-height:2.3em;max-width:36ch;font:600 clamp(1.15rem,4.9cqw,1.45rem)/1.15 var(--arco-gotica);color:var(--arco-branco);text-wrap:pretty}
+
+.arco__painel{display:grid;min-width:0}
+.arco__controles,.arco__acoes{grid-area:1/1;min-width:0}
+.arco__controles{display:grid;gap:14px 32px;align-content:start}
+.arco__acoes{display:flex;flex-wrap:wrap;align-items:center;align-content:start;gap:14px 30px;visibility:hidden}
+.arco--fim .arco__controles{visibility:hidden}
+.arco--fim .arco__acoes{visibility:visible}
+
+.arco__campo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px 12px;cursor:pointer}
+.arco__rotulo{font-size:clamp(1rem,1.25cqw,1.15rem);font-weight:620}
+.arco__letra{font:700 1.5em/1 var(--arco-gotica);margin-right:.08em}
+.arco__valor{font-weight:500;color:var(--arco-prata);font-variant-numeric:tabular-nums}
+
+/* O trilho é fino; o pegador tem 44 px de área e o desenho fica no meio dele. */
+.arco__campo input{--de:0;--ate:0;--marcas:4;grid-column:1/-1;display:block;width:100%;height:44px;margin:0;padding:0;background:transparent;cursor:pointer;
+-webkit-appearance:none;appearance:none;touch-action:pan-y;
+--arco-trilho:linear-gradient(90deg,transparent calc(22px + (100% - 44px) * var(--de)),var(--arco-branco) 0 calc(22px + (100% - 44px) * var(--ate)),transparent 0) 0 50%/100% 3px no-repeat,
+repeating-linear-gradient(90deg,rgba(243,246,248,.5) 0 1px,transparent 0 calc((100% - 1px) / var(--marcas))) 22px 50%/calc(100% - 43px) 7px no-repeat,
+linear-gradient(90deg,transparent 22px,rgba(243,246,248,.26) 0 calc(100% - 22px),transparent 0) 0 50%/100% 1px no-repeat}
+.arco__campo input:focus{outline:none}
+.arco__campo input:focus-visible{outline:3px solid var(--arco-gelo);outline-offset:5px}
+.arco__campo input::-webkit-slider-runnable-track{height:44px;background:var(--arco-trilho)}
+.arco__campo input::-moz-range-track{height:44px;background:var(--arco-trilho)}
+.arco__campo input::-webkit-slider-thumb{width:44px;height:44px;border:0;background:var(--arco-pegador) center/var(--arco-tam) no-repeat;-webkit-appearance:none;appearance:none;
+transform:rotate(var(--giro,0rad));transition:scale .3s var(--arco-mola)}
+.arco__campo input::-moz-range-thumb{width:44px;height:44px;border:0;border-radius:0;background:var(--arco-pegador) center/var(--arco-tam) no-repeat;
+transform:rotate(var(--giro,0rad));transition:scale .3s var(--arco-mola)}
+@media(hover:hover){.arco__campo input:hover::-webkit-slider-thumb{scale:1.14}.arco__campo input:hover::-moz-range-thumb{scale:1.14}}
+.arco__campo input:active::-webkit-slider-thumb{scale:.94}
+.arco__campo input:active::-moz-range-thumb{scale:.94}
+.arco__campo--a input{--marcas:4;--arco-pegador:var(--arco-ponta);--arco-tam:37px 34px}
+.arco__campo--b input{--marcas:7;--arco-pegador:var(--arco-pedra);--arco-tam:38px 25px}
+
+/* O botão do site, com o canto em degraus de pixel. */
+.arco__botao{--l:linear-gradient(var(--arco-ouro) 0 0);--d:4px;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+min-height:56px;padding:0 40px;border:0;background:none;color:#000;font:700 1.12rem/1.1 var(--arco-texto);cursor:pointer;-webkit-tap-highlight-color:transparent;
+transition:translate .15s}
+.arco__botao::before{content:'';position:absolute;inset:0;z-index:-1;background-color:var(--arco-branco);
+background-image:var(--l),var(--l),var(--l),var(--l);background-position:0 0,100% 33.33%,0 66.67%,100% 100%;background-size:0% 25.6%;background-repeat:no-repeat;
+transition:background-size .5s var(--arco-mola),background-color .3s;
+clip-path:polygon(0 calc(var(--d)*2),var(--d) calc(var(--d)*2),var(--d) var(--d),calc(var(--d)*2) var(--d),calc(var(--d)*2) 0,calc(100% - var(--d)*2) 0,
+calc(100% - var(--d)*2) var(--d),calc(100% - var(--d)) var(--d),calc(100% - var(--d)) calc(var(--d)*2),100% calc(var(--d)*2),100% calc(100% - var(--d)*2),
+calc(100% - var(--d)) calc(100% - var(--d)*2),calc(100% - var(--d)) calc(100% - var(--d)),calc(100% - var(--d)*2) calc(100% - var(--d)),calc(100% - var(--d)*2) 100%,
+calc(var(--d)*2) 100%,calc(var(--d)*2) calc(100% - var(--d)),var(--d) calc(100% - var(--d)),var(--d) calc(100% - var(--d)*2),0 calc(100% - var(--d)*2))}
+@media(hover:hover){.arco__botao:hover::before{background-size:100% 25.6%}.arco__original:hover{color:var(--arco-ouro)}}
+.arco__botao:focus-visible::before{background-size:100% 25.6%}
+.arco__botao:active{translate:0 2px}
+.arco__botao[aria-disabled=true]{cursor:default;translate:none}
+.arco__botao[aria-disabled=true]::before{background-color:rgba(243,246,248,.38);background-size:0% 25.6%}
+.arco__atirar{width:100%;margin-top:10px}
+
+.arco__original{display:inline-block;padding:12px 0;font-weight:600;color:var(--arco-branco);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+
+@container (min-width:720px){
+  .arco__cena{height:clamp(300px,62vh,46cqw);height:clamp(300px,62svh,46cqw)}
+  .arco__mesa{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(32px,5cqw,96px);align-items:start}
+  .arco__conta{font-size:clamp(3.2rem,8.6cqw,10rem)}
+  .arco__fala{font-size:clamp(1.2rem,2.1cqw,2.1rem)}
+  .arco__atirar{width:auto;justify-self:start}
+}
+@container (min-width:1100px){
+  .arco__controles{grid-template-columns:minmax(0,1fr) auto}
+  .arco__campo{grid-column:1}
+  .arco__atirar{grid-column:2;grid-row:1/span 2;align-self:center;min-height:64px;padding:0 46px;margin:0;font-size:1.2rem}
+}
+
+.arco--parado *,.arco--parado *::before,.arco--parado *::after{transition:none!important;animation:none!important}

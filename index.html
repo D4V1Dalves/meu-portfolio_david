@@ -2,33 +2,66 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>David Azevedo Alves, desenvolvedor front-end e back-end</title>
-<meta name="description" content="Portfólio de David Azevedo Alves, desenvolvedor front-end e back-end em Presidente Prudente, SP. Disponível para emprego e freela.">
+<meta name="description" content="Portfólio de David Azevedo Alves, desenvolvedor front-end e back-end em Presidente Prudente, SP. Lojas e sistemas no ar, 3D no navegador e um jogo que ensina função linear. Disponível para emprego e freela.">
+<meta name="author" content="David Azevedo Alves">
 <meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://d4v1dalves.github.io/meu-portfolio_david/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="David Azevedo Alves">
+<meta property="og:title" content="David Azevedo Alves, desenvolvedor front-end e back-end">
+<meta property="og:description" content="São 23h. Role até amanhecer. Um portfólio que dura uma madrugada.">
+<meta property="og:url" content="https://d4v1dalves.github.io/meu-portfolio_david/">
+<meta property="og:image" content="https://d4v1dalves.github.io/meu-portfolio_david/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A palavra DAVID em letras gigantes, cada uma com uma tipografia, sobre fundo preto">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32'/><path d='M8 5h8q9 0 9 11t-9 11H8zM14 10v12q5 0 5-6t-5-6' fill='white'/></svg>">
-<link rel="stylesheet" href="/src/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"David Azevedo Alves","jobTitle":"Desenvolvedor front-end e back-end","url":"https://d4v1dalves.github.io/meu-portfolio_david/","email":"mailto:daviaze0484@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Presidente Prudente","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://github.com/D4V1Dalves"],"knowsLanguage":["pt-BR","en"]}
+</script>
+<link rel="stylesheet" href="/src/estilos/base.css">
+<link rel="stylesheet" href="/src/estilos/secoes.css">
+<noscript><style>.abertura{display:none}.semjs{display:block!important}</style></noscript>
 </head>
 <body>
+<a class="pular" href="#projetos">Pular para os projetos</a>
 <canvas id="luz" aria-hidden="true"></canvas>
 <canvas id="cena" aria-hidden="true"></canvas>
 
-<header>
-  <a href="#inicio">David Azevedo Alves</a>
-  <nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#ferramentas">Ferramentas</a><a href="#contato">Contato</a></nav>
+<div class="abertura" aria-hidden="true"><div class="abertura__hora"></div></div>
+
+<header class="topo">
+  <a class="topo__nome" href="#inicio">David Azevedo Alves</a>
+  <div class="relogio" aria-hidden="true"></div>
+  <nav class="topo__nav" aria-label="Principal">
+    <a href="#projetos">Projetos</a>
+    <a href="#laboratorio">Laboratório</a>
+    <a href="#ferramentas">Ferramentas</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <button class="topo__som" type="button" aria-pressed="false"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Som</button>
+  <button class="topo__menu" type="button" aria-haspopup="dialog">Menu</button>
 </header>
 
 <main>
   <section id="inicio" class="inicio">
-    <h1 class="nome" aria-label="David"></h1>
-    <div class="inicio__pe">
-      <p class="grande" data-barra><span>O que eu ainda não sei, aprendo.</span></p>
-      <p data-barra><span>Desenvolvedor front-end e back-end<br>Presidente Prudente, SP</span></p>
+    <div class="preso">
+      <h1 class="nome"><span class="sr">David Azevedo Alves, desenvolvedor front-end e back-end</span></h1>
+      <div class="inicio__pe">
+        <p class="grande" data-barra><span>O que eu ainda não sei, aprendo.</span></p>
+        <p class="convite" data-barra><span>São 23h.<br>Role até amanhecer.</span></p>
+        <p class="inicio__quem" data-barra><span>Desenvolvedor front-end e back-end<br>Presidente Prudente, SP<br>Disponível para emprego e freela</span></p>
+      </div>
     </div>
   </section>
 
   <section id="energia" class="energia">
-    <div class="preso">
+    <div class="preso preso--troca">
       <h2 class="sr">Funciono à base de energético e fé em Deus</h2>
       <div class="fase fase--a" aria-hidden="true">
         <span class="apoio" data-faixas="manual">Funciono à base de</span>
@@ -39,54 +72,217 @@
         <span class="gotica" data-faixas="manual">Deus</span>
       </div>
     </div>
+    <div class="preso capa">
+      <div class="metade metade--frente">
+        <h3><span data-faixas="manual">O front-end</span> <span data-faixas="manual">é o rótulo</span></h3>
+        <p class="lamina">O que a pessoa vê, lê e toca. Layout, tipografia, movimento, 3D e o caminho mais curto até o botão de comprar. Se o rótulo não convence, ninguém abre a lata.</p>
+      </div>
+      <div class="metade metade--dentro">
+        <h3><span data-faixas="manual">O back-end</span> <span data-faixas="manual">é o que tem dentro</span></h3>
+        <p class="lamina">O que ninguém vê e todo mundo sente. Banco de dados, regras, filas, servidor e deploy. Laravel, MySQL e Redis no meio, Docker e Nginx em volta.</p>
+      </div>
+    </div>
   </section>
 
   <section id="sobre" class="sobre">
-    <h2 class="titulo"><span data-faixas data-par="-.10">Só paro</span><span data-faixas data-par=".06" class="gelo">quando fica bom</span></h2>
+    <h2 class="titulo"><span data-faixas data-par="-.10">Só paro</span> <span data-faixas data-par=".06" class="gelo">quando fica bom</span></h2>
     <p class="acende">Sou um dev jovem, terminando o ensino médio técnico e já com lojas e sistemas no ar. Não desisto enquanto o resultado não agrada, e cada projeto me ensina o que eu não sabia no anterior.</p>
+    <div class="bom">
+      <h3 class="bom__titulo">E fica bom quando</h3>
+      <ul class="bom__lista">
+        <li>abre rápido no celular</li>
+        <li>ninguém pergunta onde clica</li>
+        <li>sistemas autônomos</li>
+        <li>aguenta a Black Friday</li>
+        <li>e sempre inovando</li>
+      </ul>
+    </div>
   </section>
 
-  <div id="projetos"></div>
-  <section id="irriga" class="projeto">
-    <div class="preso">
-      <a class="tela" href="https://irrigashop.com.br" target="_blank" rel="noopener"><img src="/img/irriga.webp" width="1800" height="1135" alt="Página inicial da loja Irriga Shop com banner de aspersor e categorias de produtos"></a>
-      <h2 class="marca marca--irriga"><span data-faixas>Irriga</span><span data-faixas>Shop</span></h2>
-    </div>
-    <div class="preso capa"><div class="ficha"><p data-barra><span>Loja online de sistemas e equipamentos de irrigação.</span></p><a class="botao" href="https://irrigashop.com.br" target="_blank" rel="noopener">Visitar a loja</a></div></div>
+  <section id="projetos" class="noar">
+    <h2 class="noar__placa"><span class="sr">No ar</span><span class="neon" aria-hidden="true"><i data-l="N">N</i><i data-l="O">O</i> <i data-l="A">A</i><i data-l="R">R</i></span></h2>
+    <p class="noar__texto">Duas lojas e um sistema funcionando agora. As duas lojas estão abertas. O sistema é fechado, então deixei uma versão de bolso para você mexer.</p>
   </section>
-  <section id="nogueira" class="projeto projeto--inv">
+
+  <section id="irriga" class="projeto" aria-labelledby="irriga-nome">
     <div class="preso">
-      <a class="tela" href="https://nogueirawestern.com.br" target="_blank" rel="noopener"><img src="/img/nogueira.webp" width="1280" height="800" alt="Página da loja Nogueira Western com banner de chapéus"></a>
-      <h2 class="marca marca--nogueira"><span data-faixas>Nogueira</span><span data-faixas>Western</span></h2>
+      <div class="palco"><a class="tela" href="https://irrigashop.com.br" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/irriga.webp" width="2400" height="1500" loading="lazy" alt="Página inicial da Irriga Shop, com busca, banner de registro de 16 mm e oito categorias desenhadas"><canvas class="tela__vidro" aria-hidden="true"></canvas></a></div>
+      <h3 id="irriga-nome" class="marca marca--irriga"><span data-faixas="manual">Irriga</span> <span data-faixas="manual">Shop</span></h3>
     </div>
-    <div class="preso capa"><div class="ficha"><p data-barra><span>Loja online de moda country, botas e acessórios.</span></p><a class="botao" href="https://nogueirawestern.com.br" target="_blank" rel="noopener">Visitar a loja</a></div></div>
+    <div class="preso capa">
+      <div class="ficha">
+        <p data-barra><span>Loja online de sistemas e equipamentos de irrigação, feita no Shopify.</span></p>
+        <a class="botao" href="https://irrigashop.com.br" target="_blank" rel="noopener">Visitar a loja</a>
+      </div>
+      <ul class="notas">
+        <li data-foco=".5 .048 2.1"><h4><span data-faixas="manual">A busca</span> <span data-faixas="manual">puxa assunto</span></h4><p class="lamina">Vazio, o campo vai trocando de exemplo: aspersor P5, microaspersor para hortaliças, gotejador para jardins. Quem não sabe o nome da peça descobre ali.</p></li>
+        <li data-foco=".5 .665 1.75"><h4><span data-faixas="manual">Peça se acha</span> <span data-faixas="manual">pelo desenho</span></h4><p class="lamina">São oito categorias, cada uma com a silhueta da peça. Dá para escolher pelo formato do que quebrou na horta.</p></li>
+        <li data-foco=".93 .79 2.15"><h4><span data-faixas="manual">Dúvida vai</span> <span data-faixas="manual">para o WhatsApp</span></h4><p class="lamina">O botão acompanha a página inteira. A conversa começa no meio da compra, sem formulário.</p></li>
+      </ul>
+    </div>
   </section>
-  <section id="fuel" class="projeto projeto--fuel">
+
+  <section id="nogueira" class="projeto projeto--inv" aria-labelledby="nogueira-nome">
     <div class="preso">
-      <div class="tela"><img src="/img/fuel.webp" width="2000" height="841" alt="Painel do FuelBoard com itens em andamento, distribuição por status e atividade recente"></div>
-      <h2 class="marca marca--fuel"><span data-faixas>Fuel</span><span data-faixas>Board</span></h2>
+      <div class="palco"><a class="tela" href="https://nogueirawestern.com.br" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/nogueira.webp" width="2400" height="1500" loading="lazy" alt="Página inicial da Nogueira Western, com banner de chapéu de palha sobre feno e vitrine de roupas country"></a></div>
+      <h3 id="nogueira-nome" class="marca marca--nogueira"><span data-faixas="manual">Nogueira</span> <span data-faixas="manual">Western</span></h3>
+      <canvas class="laco" aria-hidden="true"></canvas>
     </div>
-    <div class="preso capa"><div class="ficha"><p data-barra><span>Sistema interno da Agência Fuel, feito em codesenvolvimento. O acesso é só para a equipe.</span></p></div></div>
+    <div class="preso capa">
+      <div class="ficha">
+        <p data-barra><span>Loja online de moda country, botas e acessórios, na plataforma Tray.</span></p>
+        <a class="botao" href="https://nogueirawestern.com.br" target="_blank" rel="noopener">Visitar a loja</a>
+      </div>
+      <ul class="notas">
+        <li data-foco=".5 .74 2"><h4><span data-faixas="manual">Promessa</span> <span data-faixas="manual">antes do preço</span></h4><p class="lamina">10x sem juros, envio em até 2 dias úteis, troca grátis e compra segura aparecem antes do primeiro produto.</p></li>
+        <li data-foco=".5 .165 1.9"><h4><span data-faixas="manual">Menu do jeito</span> <span data-faixas="manual">que se compra</span></h4><p class="lamina">Masculino, feminino, botas, chapéus e acessórios. São cinco portas, nenhuma escondida.</p></li>
+        <li data-foco=".64 .92 2.1"><h4><span data-faixas="manual">Desconto</span> <span data-faixas="manual">na etiqueta</span></h4><p class="lamina">Cada produto já diz quanto caiu. Quem está com pressa decide sem abrir a página.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="fuel" class="projeto projeto--fuel" aria-labelledby="fuel-nome">
+    <div class="preso">
+      <div class="palco"><div class="tela"><img src="/img/fuel.webp" width="2000" height="841" loading="lazy" alt="Painel do FuelBoard com itens em andamento, distribuição por status e atividade recente"></div></div>
+      <h3 id="fuel-nome" class="marca marca--fuel"><span data-faixas="manual">Fuel</span> <span data-faixas="manual">Board</span></h3>
+    </div>
+    <div class="preso capa">
+      <div class="ficha">
+        <p data-barra><span>Sistema interno da Agência Fuel, feito em codesenvolvimento. O acesso é só para a equipe.</span></p>
+      </div>
+      <ul class="notas">
+        <li data-foco=".5 .24 1.35"><h4><span data-faixas="manual">O dia em</span> <span data-faixas="manual">quatro números</span></h4><p class="lamina">Em andamento, concluídos, horas e atrasos. É a primeira tela do dia, então ela responde primeiro.</p></li>
+        <li data-foco=".3 .62 1.75"><h4><span data-faixas="manual">Onde o</span> <span data-faixas="manual">trabalho para</span></h4><p class="lamina">As barras mostram quantos itens há em cada status. O gargalo aparece sem ninguém precisar procurar.</p></li>
+        <li data-foco=".785 .385 2.4"><h4><span data-faixas="manual">Radar de</span> <span data-faixas="manual">saúde das contas</span></h4><p class="lamina">A IA avisa quando um pacote de horas chega perto do limite, um job passa da conta nas refações ou uma aprovação trava há mais de três dias.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="quadro" class="bolso" aria-labelledby="quadro-titulo">
+    <h3 id="quadro-titulo" class="bolso__titulo"><span data-faixas>Versão</span> <span data-faixas>de bolso</span></h3>
+    <div class="bolso__quadro"></div>
+  </section>
+
+  <section id="laboratorio" class="laboratorio">
+    <h2 class="titulo"><span data-faixas data-par="-.06">Ainda que não fosse necessário</span> <span data-faixas data-par=".05" class="gelo">atenção nos detalhes</span></h2>
+    <p class="laboratorio__texto">Experimentos por conta própria: câmera que entende gesto, batalha com gravidade e um jogo de matemática.</p>
+
+    <ul class="exps">
+      <li class="exp exp--neurocam">
+        <h3><button type="button" aria-expanded="true" aria-controls="exp-neurocam"><span class="exp__nome">Neurocam</span><span class="sr">, </span><span class="exp__tipo">Efeitos de webcam por gestos</span></button></h3>
+        <div class="exp__dentro" id="exp-neurocam"><div class="exp__miolo">
+          <div class="persiana" data-img="/img/neurocam.webp"><img src="/img/neurocam.webp" width="1440" height="900" loading="lazy" alt="Terminal verde do Neurocam, com a lista de comandos à esquerda e os ajustes de cada efeito à direita"></div>
+          <div class="exp__texto">
+            <p>Um terminal no navegador que manda na sua webcam. Palma aberta congela a imagem, os dedos trocam de efeito e dois L viram uma moldura.</p>
+            <p>São cinco efeitos, do ASCII ao cyberpsicopata, e a saída vira câmera virtual pelo OBS, direto na chamada. O reconhecimento é do MediaPipe e roda inteiro no navegador.</p>
+            <a class="botao" href="https://d4v1dalves.github.io/neuro-cam/" target="_blank" rel="noopener">Abrir o Neurocam</a>
+          </div>
+        </div></div>
+      </li>
+      <li class="exp exp--corredor">
+        <h3><button type="button" aria-expanded="false" aria-controls="exp-corredor"><span class="exp__nome">Last Corridor</span><span class="sr">, </span><span class="exp__tipo">Batalha de reflexo num arquivo só</span></button></h3>
+        <div class="exp__dentro" id="exp-corredor"><div class="exp__miolo">
+          <div class="persiana" data-img="/img/corredor.webp"><img src="/img/corredor.webp" width="1200" height="750" loading="lazy" alt="Cena da batalha em pixel art preto e branco, com ossos cruzando a arena"></div>
+          <div class="exp__texto">
+            <p>Fan game inspirado em Undertale. Oito padrões de ataque, plataformas, e a gravidade muda no meio da luta.</p>
+            <p>Tem seis dificuldades. Na última, um toque mata. Cabe tudo num arquivo HTML, e no celular você arrasta a alma com o dedo.</p>
+            <a class="botao" href="https://d4v1dalves.github.io/Under-etec/" target="_blank" rel="noopener">Entrar na batalha</a>
+          </div>
+        </div></div>
+      </li>
+    </ul>
+
+    <div class="arko">
+      <div class="arko__cabeca">
+        <h3 class="arko__titulo"><span data-faixas>Arko ’In Tower</span></h3>
+        <p>Jogo da feira de ciências. Para acertar o monstro, você escreve a função da flecha: <b>b</b> levanta a torre, <b>a</b> inclina a mira. O original tem dez fases. Aqui vão quatro, para jogar agora.</p>
+      </div>
+      <div class="arko__jogo"></div>
+    </div>
   </section>
 
   <section id="ferramentas" class="ferramentas">
     <h2 class="sr">Ferramentas</h2>
-    <div class="fita fita--1" aria-hidden="true"></div>
-    <div class="fita fita--2" aria-hidden="true"></div>
-    <div class="ferramentas__texto">
-      <p>Laravel, Composer, MySQL e Redis no back-end. Docker, Nginx, Linux e GitHub Actions para colocar no ar. Git, Postman, Sentry, Wireshark, Jira e Power BI no dia a dia.</p>
-      <p>Uso IA com alta competência, do rascunho à revisão. Inglês intermediário superior.</p>
-    </div>
+    <div class="ferramentas__fitas" aria-hidden="true"><div class="fita fita--1"></div><div class="fita fita--2"></div></div>
+    <div id="desenrola" class="desenrola" data-caixa><div class="preso">
+      <article class="rotulo" aria-label="Rótulo da lata: ferramentas e modo de usar">
+        <p class="rotulo__anel" aria-hidden="true"></p>
+        <div class="rotulo__lado">
+          <h3>Modo de usar</h3>
+          <ol>
+            <li>Conte o problema do seu jeito.</li>
+            <li>Eu pergunto até entender.</li>
+            <li>Você acompanha num link, não num PDF.</li>
+            <li>Entrego e continuo por perto.</li>
+          </ol>
+          <p class="rotulo__ingredientes"><b>Ingredientes:</b> curiosidade, cafeína, insistente, fé e muita aba aberta. Pode conter traços de madrugada.</p>
+          <div class="rotulo__barras" aria-hidden="true"></div>
+        </div>
+        <div class="rotulo__marca">
+          <div class="rotulo__nome" aria-hidden="true"></div>
+          <p class="rotulo__zero">Zero enrolação</p>
+          <p class="rotulo__peso">Conteúdo: 1 dev</p>
+        </div>
+        <div class="rotulo__tabela">
+          <h3>Informação nutricional</h3>
+          <p>Porção de 1 projeto, do rascunho ao ar</p>
+          <dl>
+            <div><dt>Interface</dt><dd>HTML, CSS, JavaScript, Three.js, GSAP</dd></div>
+            <div><dt>Sistema</dt><dd>Laravel, Composer, MySQL, Redis</dd></div>
+            <div><dt>Servidor</dt><dd>Docker, Nginx, Linux, GitHub Actions</dd></div>
+            <div><dt>Loja</dt><dd>Shopify, Tray</dd></div>
+            <div><dt>Dia a dia</dt><dd>Git, Postman, Sentry, Wireshark, Jira, Power BI</dd></div>
+            <div><dt>IA</dt><dd>Alta competência, do rascunho à revisão</dd></div>
+            <div><dt>Inglês</dt><dd>Intermediário superior</dd></div>
+            <div><dt>Enrolação</dt><dd>0 g</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div></div>
   </section>
 
   <section id="contato" class="contato">
-    <div class="chamada">
-      <h2 class="titulo"><span data-faixas>Abre uma</span><span data-faixas class="gelo">e me chama</span></h2>
-      <a class="email" href="mailto:daviaze0484@gmail.com">daviaze0484@gmail.com</a>
+    <div class="preso preso--troca">
+      <div class="chamada">
+        <h2 class="titulo"><span data-faixas="manual">Abre uma</span> <span data-faixas="manual" class="gelo">e me chama</span></h2>
+      </div>
     </div>
-    <div class="contato__pe"><p>Emprego ou freela, CLT ou PJ</p><p>Remoto, híbrido ou presencial</p></div>
+    <div class="preso capa">
+      <div class="contato__lata" aria-hidden="true"></div>
+      <div class="contato__acao">
+        <a class="email" href="mailto:daviaze0484@gmail.com">daviaze0484@gmail.com</a>
+        <button class="botao botao--copiar" type="button">Abrir a lata e copiar o e-mail</button>
+        <p class="contato__aviso" role="status"></p>
+      </div>
+      <div class="contato__pe">
+        <p>Emprego ou freela, CLT ou PJ<br>Remoto, híbrido ou presencial</p>
+        <p class="contato__sol"></p>
+      </div>
+    </div>
   </section>
+
 </main>
+<footer id="bomdia" class="bomdia">
+    <p class="bomdia__oi"><span data-faixas>Bom dia</span></p>
+    <div class="bomdia__pe">
+      <p class="bomdia__agora"></p>
+      <p>Feito em Presidente Prudente com Vite, Three.js, GSAP e Lenis. O código está no <a href="https://github.com/D4V1Dalves/meu-portfolio_david" target="_blank" rel="noopener">GitHub</a>.</p>
+      <a class="bomdia__volta" href="#inicio">Voltar para as 23h</a>
+    </div>
+  </footer>
+
+<dialog class="menu" aria-label="Menu">
+  <button class="menu__fecha" type="button">Fechar</button>
+  <nav aria-label="Seções">
+    <a href="#inicio">Início</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#laboratorio">Laboratório</a>
+    <a href="#ferramentas">Ferramentas</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="menu__email" href="mailto:daviaze0484@gmail.com">daviaze0484@gmail.com</a>
+</dialog>
+
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

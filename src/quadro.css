@@ -1,0 +1,249 @@
+/* FuelBoard de bolso. Tudo com o prefixo quadro-, para não colidir com o resto do site. */
+.quadro {
+  --q-fundo: #0b1428;
+  --q-painel: #101d38;
+  --q-cava: #070e1d;
+  --q-linha: #2c4272;
+  --q-trilho: #1d2e55;
+  --q-azul: #2563eb;
+  --q-claro: #8fb3ff;
+  --q-gelo: #7fd6f5;
+  --q-texto: #f3f6f8;
+  --q-nevoa: #b4c1db;
+  --q-laranja: #fda93b;
+  --q-verde: #9dd225;
+  --q-vermelho: #ff5c77;
+  --q-cor0: #a7b1ba;
+  --q-cor1: #fda93b;
+  --q-cor2: #4d86ff;
+  --q-vao: 8px;
+  --q-desenho: 92px;
+  --q-vazia: 44px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  border-radius: 10px;
+  background: var(--q-fundo);
+  box-shadow: 0 0 0 1px var(--q-linha);
+  color: var(--q-texto);
+  font: 400 14px/1.35 'Instrument Sans Variable', system-ui, sans-serif;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.quadro *, .quadro *::before, .quadro *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.quadro-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Texto em tiras: só a primeira fatia fica em pé quando o texto está parado. */
+.quadro-fatias { position: relative; display: block; clip-path: inset(-30% 0); }
+.quadro-fatias > span { display: block; }
+.quadro-fatias > span + span { position: absolute; inset: 0; }
+.quadro-fatias--inteira > span:first-child { clip-path: none !important; }
+.quadro-fatias--inteira > span + span { visibility: hidden; }
+
+.quadro-ajuda { position: relative; z-index: 2; min-height: 44px; padding: 13px 14px 12px; font-weight: 550; font-size: 14px; line-height: 1.35; }
+
+/* ---------- Colunas: faixas de chão, não cartões ---------- */
+.quadro-colunas { display: flex; flex: 1; flex-direction: column; }
+.quadro-coluna { position: relative; display: grid; grid-template-rows: auto 1fr; row-gap: 10px; padding: 14px 12px 12px; }
+.quadro-coluna:last-child { flex: 1; }
+.quadro-coluna::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 3px; background: var(--cor); transform-origin: 0 50%; transition: transform .9s cubic-bezier(.16, 1, .3, 1), height .3s; }
+.quadro-coluna:nth-child(2)::before { transform-origin: 100% 50%; }
+.quadro-coluna--alvo::before { height: 5px; }
+.quadro-nome { position: relative; z-index: 1; width: max-content; max-width: 100%; font: 700 24px/1 Silkscreen, monospace; letter-spacing: -.04em; color: var(--q-texto); }
+
+/* A coluna de destino reage: o chão dela vira faixas que entram de lados alternados. */
+.quadro-reflexo { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.quadro-reflexo i { position: absolute; left: 0; right: 0; top: calc(var(--k) * 100% / 6); height: calc(100% / 6 + 1px); background: #0f1d3e; transform: translateX(calc(var(--d) * 101%)); transition: transform .45s cubic-bezier(.32, 0, .67, 0) calc((5 - var(--k)) * 25ms); }
+.quadro-coluna--alvo .quadro-reflexo i { transform: none; transition: transform .8s cubic-bezier(.16, 1, .3, 1) calc(var(--k) * 40ms); }
+
+.quadro-lista { position: relative; grid-row: 2; grid-column: 1; display: flex; flex-direction: column; gap: var(--q-vao); min-height: var(--q-vazia); list-style: none; }
+.quadro-coluna:not(:last-child) .quadro-lista:empty { border-radius: 6px; background: var(--q-cava); box-shadow: inset 0 0 0 1px #16264b; }
+
+/* Feito é uma estante de cinco vãos: cada entrega ocupa um. */
+.quadro-estante { grid-row: 2; grid-column: 1; display: flex; flex-direction: column; gap: var(--q-vao); pointer-events: none; }
+.quadro-estante i { flex: 1; border-radius: 6px; background: var(--q-cava); box-shadow: inset 0 0 0 1px #16264b; transition: clip-path .9s cubic-bezier(.16, 1, .3, 1); }
+.quadro:not(.quadro--lado) .quadro-estante i + i { display: none; }
+
+/* ---------- Cartão ---------- */
+.quadro-vaga { --h: var(--alto); position: relative; z-index: 1; flex: none; height: var(--h); }
+.quadro-vaga--mao, .quadro-vaga--voando { z-index: 30; }
+.quadro-vaga--mao::before { content: ''; position: absolute; inset: 0; border: 1px dashed #5a80d4; border-radius: 6px; background: repeating-linear-gradient(180deg, rgba(37, 99, 235, .2) 0 2px, transparent 2px 6px); }
+
+.quadro-cartao { position: relative; display: block; height: var(--h); isolation: isolate; border-radius: 6px; outline: none; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.quadro-cartao:focus-visible { outline: 3px solid var(--q-gelo); outline-offset: 5px; }
+.quadro-cartao:focus-visible, .quadro-cartao--vivo { z-index: 2; }
+/* A sombra é a mesma luz de persiana das faixas, não um borrão cinza. */
+.quadro-cartao::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: repeating-linear-gradient(180deg, var(--q-azul) 0 2px, transparent 2px 5px); opacity: 0; transition: opacity .25s, transform .4s cubic-bezier(.16, 1, .3, 1); }
+.quadro-cartao--mao::before { opacity: .7; transform: translate(10px, 14px); }
+/* Na mão ou voando, o cartão ganha camada própria: anda sem repintar o quadro embaixo. */
+.quadro-cartao--mao, .quadro-vaga--voando .quadro-cartao { will-change: transform; }
+
+.quadro-face { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--q-desenho); height: 100%; overflow: clip; border: 1px solid var(--q-linha); border-radius: inherit; background: var(--q-painel); transition: border-color .2s, background-color .2s; }
+.quadro-vaga + .quadro-vaga .quadro-face { box-shadow: 0 -12px 18px -12px rgba(2, 6, 16, .9); }
+.quadro-cartao:active .quadro-face { transform: scale(.985); }
+.quadro-cartao--mao .quadro-face, .quadro-cartao--mao:active .quadro-face { transform: none; border-color: var(--q-claro); background: #13244a; }
+@media (hover: hover) {
+  .quadro-cartao:hover .quadro-face { border-color: #5677bd; }
+}
+
+.quadro-texto { display: block; padding: 11px 12px 12px 14px; }
+.quadro-titulo { display: block; font-weight: 650; font-size: 16px; line-height: 1.25; letter-spacing: -.005em; }
+.quadro-titulo span { background: linear-gradient(var(--q-azul), var(--q-azul)) 0 0 / 0 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .35s cubic-bezier(.16, 1, .3, 1), color .2s; }
+.quadro-cartao--achado .quadro-titulo span { background-size: 100% 100%; }
+.quadro-descricao { display: block; margin-top: 3px; color: var(--q-nevoa); }
+.quadro-desenho { position: relative; display: block; overflow: clip; border-left: 1px solid var(--q-linha); }
+
+/* Versão concluída: azul cheio, texto branco, desenho em traço branco. */
+.quadro-face--feita {
+  --q-linha: rgba(255, 255, 255, .32);
+  --q-trilho: rgba(255, 255, 255, .24);
+  --q-nevoa: #fff;
+  --q-claro: #fff;
+  --q-cor0: #fff;
+  --q-cor1: #fff;
+  --q-cor2: #fff;
+  --q-laranja: #fff;
+  --q-verde: #fff;
+  --q-vermelho: #fff;
+  border-color: var(--q-azul);
+  background: var(--q-azul);
+  color: #fff;
+}
+.quadro-face--feita .quadro-titulo span { background-image: linear-gradient(#fff, #fff); }
+.quadro-cartao--achado .quadro-face--feita .quadro-titulo span { color: var(--q-azul); }
+.quadro--apertado .quadro-face--feita { grid-template-columns: minmax(0, 1fr); }
+.quadro--apertado .quadro-face--feita .quadro-desenho { display: none; }
+
+/* O corte: cópias da face em tiras, por cima do cartão, que deslizam de lados alternados. */
+.quadro-corte { position: absolute; inset: 0; z-index: 3; overflow: clip; border-radius: inherit; pointer-events: none; }
+.quadro-tira { position: absolute; inset: 0; }
+.quadro-tira:nth-child(odd) { box-shadow: 8px 0 0 var(--q-gelo); }
+.quadro-tira:nth-child(even) { box-shadow: -8px 0 0 var(--q-gelo); }
+
+/* ---------- Desenhos ---------- */
+.quadro-numero { position: relative; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 19px; line-height: 1; font-variant-numeric: tabular-nums; }
+.quadro-numero:nth-child(even) { border-left: 1px solid var(--q-linha); }
+.quadro-numero:nth-child(n+3) { border-top: 1px solid var(--q-linha); }
+.quadro-numero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--cor); transform-origin: 0 50%; }
+.quadro-numero:nth-child(n+3)::before { top: -1px; }
+.quadro-numero b { font-weight: inherit; color: var(--q-nevoa); }
+.quadro-cartao--vivo .quadro-numero::before { animation: quadro-risca .7s cubic-bezier(.16, 1, .3, 1) backwards; }
+@keyframes quadro-risca { from { transform: scaleX(0); } }
+.quadro-face--painel .quadro-desenho { display: grid; grid-template-columns: 1fr 1fr; }
+
+.quadro-rolo { display: inline-block; height: 1em; overflow: hidden; }
+.quadro-rolo i { display: block; font-style: normal; line-height: 1; white-space: pre; transform: translateY(calc(var(--n) * -1em)); transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+.quadro-cartao--vivo .quadro-rolo i { animation: quadro-rola 1s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 70ms) backwards; }
+@keyframes quadro-rola { from { transform: translateY(calc((var(--n) + 10) * -1em)); } }
+
+.quadro-face--barras .quadro-desenho { display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 0 12px; }
+.quadro-barra { position: relative; display: block; height: 9px; overflow: hidden; background: var(--q-trilho); -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(20% - 2px), transparent calc(20% - 2px) 20%); mask: repeating-linear-gradient(90deg, #000 0 calc(20% - 2px), transparent calc(20% - 2px) 20%); }
+.quadro-barra i { position: absolute; inset: 0; background: var(--cor); transform: translateX(calc((var(--v) / 5 - 1) * 100%)); transition: transform .7s cubic-bezier(.16, 1, .3, 1); }
+.quadro-cartao--vivo .quadro-barra i { animation: quadro-cresce .9s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 90ms) backwards; }
+@keyframes quadro-cresce { from { transform: translateX(-100%); } }
+
+.quadro-radar { --raio: 54px; position: absolute; top: 50%; left: 50%; width: calc(var(--raio) * 2); height: calc(var(--raio) * 2); margin: calc(var(--raio) * -1) 0 0 calc(var(--raio) * -1); border-radius: 50%; }
+.quadro-radar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--q-linha); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.quadro-radar svg * { vector-effect: non-scaling-stroke; }
+.quadro-radar .quadro-limite { stroke: var(--q-laranja); stroke-dasharray: 3 4; }
+.quadro-feixe { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 90deg, transparent 0 68%, rgba(143, 179, 255, .55) 100%); animation: quadro-varre 2.6s linear infinite paused; }
+.quadro-face--feita .quadro-feixe { background: conic-gradient(from 90deg, transparent 0 68%, rgba(255, 255, 255, .5) 100%); }
+.quadro-eco { position: absolute; top: 50%; left: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: var(--q-claro); background: color-mix(in srgb, var(--q-laranja) calc(max(0, 1 - var(--c)) * 100%), var(--q-claro)); opacity: .62; transform: rotate(calc(var(--a) * 1deg)) translateX(calc((.88 - var(--c) * .37) * var(--raio))); transition: transform .9s cubic-bezier(.16, 1, .3, 1), background-color .5s; animation: quadro-eco 2.6s linear calc(var(--a) / 360 * 2.6s) infinite paused; }
+.quadro-cartao--vivo .quadro-feixe, .quadro-cartao--vivo .quadro-eco { animation-play-state: running; }
+@keyframes quadro-varre { to { transform: rotate(1turn); } }
+@keyframes quadro-eco { 0% { scale: 2; opacity: 1; } 40%, 100% { scale: 1; opacity: .62; } }
+
+.quadro-face--relogio .quadro-desenho { display: grid; align-content: center; justify-items: center; gap: 9px; padding: 0 8px; }
+.quadro-hora { font-weight: 600; font-size: 17px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.quadro-tecla { display: none; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid var(--q-linha); border-bottom-width: 3px; border-radius: 5px; font-weight: 600; font-size: 15px; line-height: 1; transition: transform .12s, border-color .2s, border-bottom-width .12s; }
+.quadro-cartao--correndo .quadro-tecla { transform: translateY(2px); border-bottom-width: 1px; border-color: var(--q-claro); }
+.quadro-regua { --marcas: 24; position: relative; display: block; width: 100%; height: 8px; background: repeating-linear-gradient(90deg, var(--q-linha) 0 1px, transparent 1px calc(100% / var(--marcas))); }
+.quadro-regua i { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--q-claro) 0 1px, transparent 1px calc(100% / var(--marcas))); clip-path: inset(0 calc(100% - var(--s, 0) * 100%) 0 0); }
+
+.quadro-face--busca .quadro-desenho { display: flex; align-items: center; }
+.quadro-campo { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; height: 34px; margin-left: 10px; padding-left: 9px; border: 1px solid var(--q-linha); border-right: 0; border-radius: 5px 0 0 5px; white-space: nowrap; }
+.quadro-campo svg { flex: none; width: 14px; height: 14px; fill: none; stroke: var(--q-nevoa); stroke-width: 1.6; stroke-linecap: round; }
+.quadro-digitado { font-size: 14px; }
+.quadro-digitado::after { content: ''; display: inline-block; width: 2px; height: 1.15em; margin-left: 1px; vertical-align: -.22em; background: var(--q-claro); }
+.quadro-cartao--vivo .quadro-digitado::after { animation: quadro-pisca 1s steps(1) infinite; }
+@keyframes quadro-pisca { 50% { opacity: 0; } }
+.quadro-atalho { display: none; gap: 4px; margin-left: auto; }
+.quadro-atalho kbd { padding: 5px 6px; border: 1px solid var(--q-linha); border-radius: 4px; font: 500 12px/1 'Instrument Sans Variable', system-ui, sans-serif; color: var(--q-nevoa); }
+
+/* ---------- Lado a lado: a versão aberta ganha espaço e o desenho vai para baixo ---------- */
+.quadro--lado .quadro-ajuda { padding: 16px 20px 14px; font-size: 16px; }
+.quadro--lado .quadro-colunas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.quadro--lado .quadro-coluna { row-gap: 16px; padding: 20px 16px 16px; }
+.quadro--lado .quadro-coluna:nth-child(n+2)::after { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 1px; background: var(--q-linha); }
+.quadro--lado .quadro-nome { font-size: 32px; }
+.quadro--lado .quadro-lista { height: var(--q-lista); }
+.quadro--lado .quadro-estante i { flex: none; height: var(--q-degrau); }
+.quadro--lado .quadro-coluna:last-child .quadro-vaga { --h: var(--q-degrau); }
+/* Coluna cheia vira pilha de paciência: cada cartão cobre o de cima e deixa o título à mostra. */
+.quadro--lado .quadro-vaga { flex: 0 1 var(--h); height: auto; min-height: 0; }
+.quadro--lado .quadro-vaga:last-child { flex-shrink: 0; }
+
+.quadro--lado .quadro-face:not(.quadro-face--feita) { display: flex; flex-direction: column; }
+.quadro--lado .quadro-face:not(.quadro-face--feita) .quadro-texto { padding: 15px 16px 14px; }
+.quadro--lado .quadro-face:not(.quadro-face--feita) .quadro-titulo { font-size: 18px; }
+.quadro--lado .quadro-face:not(.quadro-face--feita) .quadro-descricao { margin-top: 5px; font-size: 15px; line-height: 1.4; }
+.quadro--lado .quadro-face:not(.quadro-face--feita) .quadro-desenho { margin-top: auto; border-left: 0; }
+
+.quadro--lado .quadro-face--painel:not(.quadro-face--feita) .quadro-desenho { grid-template-columns: repeat(4, 1fr); height: 62px; border-top: 1px solid var(--q-linha); }
+.quadro--lado .quadro-face--painel:not(.quadro-face--feita) .quadro-numero { justify-content: flex-start; padding-left: 16px; font-size: 28px; border-top: 0; }
+.quadro--lado .quadro-face--painel:not(.quadro-face--feita) .quadro-numero + .quadro-numero { border-left: 1px solid var(--q-linha); }
+.quadro--lado .quadro-face--painel:not(.quadro-face--feita) .quadro-numero::before { top: -1px; }
+
+.quadro--lado .quadro-face--barras:not(.quadro-face--feita) .quadro-desenho { gap: 6px; padding: 2px 16px 16px; }
+.quadro--lado .quadro-face--barras:not(.quadro-face--feita) .quadro-barra { height: 12px; }
+
+.quadro--lado .quadro-face--radar:not(.quadro-face--feita) { flex-direction: row; min-height: 120px; }
+.quadro--lado .quadro-face--radar:not(.quadro-face--feita) .quadro-texto { flex: 1; }
+.quadro--lado .quadro-face--radar:not(.quadro-face--feita) .quadro-desenho { flex: 0 0 38%; margin: 0; }
+.quadro--lado .quadro-face--radar:not(.quadro-face--feita) .quadro-radar { --raio: 76px; left: 58%; }
+
+.quadro--lado .quadro-face--relogio:not(.quadro-face--feita) .quadro-desenho { grid-template-columns: 1fr auto; justify-items: start; align-items: center; gap: 12px; padding: 0 16px; }
+.quadro--lado .quadro-face--relogio:not(.quadro-face--feita) .quadro-hora { font-size: 40px; letter-spacing: -.02em; }
+.quadro--lado .quadro-face--relogio:not(.quadro-face--feita) .quadro-tecla { display: grid; }
+.quadro--lado .quadro-face--relogio:not(.quadro-face--feita) .quadro-regua { --marcas: 60; grid-column: 1 / -1; justify-self: stretch; width: auto; height: 12px; margin: 0 -16px; }
+
+.quadro--lado .quadro-face--busca:not(.quadro-face--feita) .quadro-desenho { padding: 0 16px 16px; }
+.quadro--lado .quadro-face--busca:not(.quadro-face--feita) .quadro-campo { gap: 9px; height: 42px; margin: 0; padding: 0 8px 0 12px; border-right: 1px solid var(--q-linha); border-radius: 6px; }
+.quadro--lado .quadro-face--busca:not(.quadro-face--feita) .quadro-digitado { font-size: 15px; }
+.quadro--lado .quadro-face--busca:not(.quadro-face--feita) .quadro-atalho { display: flex; }
+
+.quadro--estreito .quadro-face--radar:not(.quadro-face--feita) { flex-direction: column; min-height: 0; }
+.quadro--estreito .quadro-face--radar:not(.quadro-face--feita) .quadro-desenho { flex: none; height: 84px; margin-top: auto; }
+.quadro--estreito .quadro-face--radar:not(.quadro-face--feita) .quadro-radar { --raio: 38px; left: 50%; }
+.quadro--estreito .quadro-face--painel:not(.quadro-face--feita) .quadro-numero { padding-left: 10px; font-size: 22px; }
+.quadro--miudo { --q-desenho: 76px; }
+
+/* Na medição tudo volta ao tamanho natural, sem altura imposta. */
+.quadro--medindo .quadro-cartao, .quadro--medindo .quadro-face { height: auto !important; }
+
+/* ---------- Fim: as faixas atravessam o quadro ---------- */
+.quadro-fim { position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: clamp(20px, 3vw, 32px); padding: clamp(20px, 3.4vw, 44px); overflow: clip; border-radius: inherit; visibility: hidden; }
+.quadro--fim .quadro-fim { visibility: visible; }
+.quadro-onda { position: absolute; left: 0; right: 0; background: var(--q-azul); }
+.quadro-onda:nth-child(odd) { box-shadow: 18px 0 0 var(--q-gelo); }
+.quadro-onda:nth-child(even) { background: #2a69f0; box-shadow: -18px 0 0 var(--q-gelo); }
+.quadro-recado { position: relative; max-width: 100%; font: 700 var(--q-recado, 40px)/1.02 Silkscreen, monospace; letter-spacing: -.05em; color: #fff; }
+.quadro-recado > span { display: block; }
+.quadro-recado .quadro-fatias { width: max-content; max-width: 100%; }
+.quadro-botao { position: relative; min-height: 48px; padding: 14px 24px; border: 0; border-radius: 3px; background: var(--q-texto); color: #000; font: 650 16px/1.2 'Instrument Sans Variable', system-ui, sans-serif; cursor: pointer; transition: background-color .2s; }
+.quadro-botao:hover { background: var(--q-gelo); }
+.quadro-botao:focus-visible { outline: 3px solid var(--q-gelo); outline-offset: 5px; }
+
+/* ---------- Antes de entrar, parado e dormindo ---------- */
+.quadro--antes .quadro-ajuda, .quadro--antes .quadro-nome, .quadro--antes .quadro-cartao { opacity: 0; }
+.quadro--antes .quadro-coluna::before { transform: scaleX(0); }
+.quadro--antes .quadro-estante i:nth-child(odd) { clip-path: inset(0 100% 0 0); }
+.quadro--antes .quadro-estante i:nth-child(even) { clip-path: inset(0 0 0 100%); }
+.quadro-estante i:nth-child(2) { transition-delay: .1s; }
+.quadro-estante i:nth-child(3) { transition-delay: .2s; }
+.quadro-estante i:nth-child(4) { transition-delay: .3s; }
+.quadro-estante i:nth-child(5) { transition-delay: .4s; }
+.quadro--pegando, .quadro--pegando * { cursor: grabbing !important; }
+.quadro--dorme *, .quadro--dorme *::before, .quadro--dorme *::after { animation-play-state: paused !important; }
+.quadro--parado *, .quadro--parado *::before, .quadro--parado *::after { transition: none !important; animation: none !important; }
