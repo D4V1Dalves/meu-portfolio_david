@@ -1,7 +1,5 @@
 import * as THREE from 'three';
-
-const suave = (v) => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
-const sorte = (s) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+import { sorte, suave } from './base.js';
 
 function geoFolha() {
   const nu = 36, nv = 12, pos = [], idx = [];
@@ -48,8 +46,8 @@ export class Coroa {
     this.mf.frustumCulled = this.mb.frustumCulled = false; this.grupo.add(this.mf, this.mb);
   }
 
-  passo(t, dt, { v, y, cresce, alvo, fora, meia }) {
-    this.grupo.visible = v > 0; this.luz.intensity = v * (meia.w < 3 ? 14 : 30); if (!v) return;
+  passo(t, dt, { v, y, cresce, alvo, fora, meia, noite = 1 }) {
+    this.grupo.visible = v > 0; this.luz.intensity = v * (0.25 + 0.75 * noite) * (meia.w < 3 ? 14 : 30); if (!v) return;
     this.grupo.position.y = y;
     if (fora) this.t.set(Math.cos(t * 0.55 + 1.2) * meia.w * 0.62, Math.sin(t * 0.55 + 1.2) * meia.h * 0.62, 1.5); else this.t.set(alvo.x, alvo.y, 1.5);
     this.luz.position.lerp(this.t, 1 - Math.pow(0.0015, dt));

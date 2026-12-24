@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { sorte } from './base.js';
 
 const extr = (forma, p = 0.1, b = 0.04) => {
   const g = new THREE.ExtrudeGeometry(forma, { depth: p, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 4, curveSegments: 28 });
@@ -23,7 +24,30 @@ export function faceCartao() {
 }
 export const geoCartao = () => new RoundedBoxGeometry(1.5, 0.95, 0.09, 4, 0.07);
 
-const sorte = (s) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+// Um objeto para cada experimento: o cursor do terminal e a alma em pixels.
+export function geoCursor() {
+  const pontos = [[-0.5, 0.7], [-0.12, 0.7], [0.5, 0], [-0.12, -0.7], [-0.5, -0.7], [0.12, 0]];
+  return extr(new THREE.Shape(pontos.map(([x, y]) => new THREE.Vector2(x, y))), 0.16, 0.03);
+}
+
+export function geoAlma() {
+  const linhas = ['.XX..XX.', 'XXXXXXXX', 'XXXXXXXX', 'XXXXXXXX', '.XXXXXX.', '..XXXX..', '...XX...'], L = 0.17;
+  const cubo = new THREE.BoxGeometry(L, L, L * 1.4), c = cubo.attributes.position, m = cubo.attributes.normal, pos = [], nor = [], idx = [];
+  linhas.forEach((linha, y) => [...linha].forEach((marca, x) => {
+    if (marca !== 'X') return;
+    const n = pos.length / 3;
+    for (let i = 0; i < c.count; i++) {
+      pos.push(c.getX(i) + (x - 3.5) * L, c.getY(i) - (y - 3) * L, c.getZ(i));
+      nor.push(m.getX(i), m.getY(i), m.getZ(i));
+    }
+    cubo.index.array.forEach((k) => idx.push(k + n));
+  }));
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setIndex(idx);
+  return g;
+}
 
 export class Chuva {
   constructor(cena, geo, mat, { n, queda = 0.4, tam = [0.25, 0.6], prof = [-5, 2], cores = ['#fff'], semente = 7 }) {

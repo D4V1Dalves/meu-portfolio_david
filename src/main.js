@@ -8,92 +8,160 @@ import '@fontsource/abril-fatface/400.css';
 import '@fontsource/bagel-fat-one/400.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
+import { $, $$, FONTES, faixa, reduzir } from './base.js';
+import { aoMedir, caixa, estado, tela, vigiar } from './secoes.js';
+import { abrir, iniciarFaixas, tocar } from './faixas.js';
+import { criarAbertura } from './abertura.js';
+import { criarNome } from './nome.js';
+import { criarNoite } from './noite.js';
+import { criarLuz } from './luz.js';
 import { criarChuva } from './chuva.js';
+import { criarNeon, criarProjetos } from './projetos.js';
+import { criarLaboratorio } from './laboratorio.js';
+import { criarFitas, criarRotulo } from './ferramentas.js';
+import { criarContato } from './contato.js';
 
-const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const faixa = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
-
-let lenis = null;
-if (!reduzir) { lenis = new Lenis({ lerp: 0.09 }); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
-$$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { if (!lenis) return; e.preventDefault(); lenis.scrollTo(a.hash, { duration: 1.6 }); history.replaceState(null, '', a.hash); }));
-
-const NF = 7;
-$$('[data-faixas]').forEach((el) => {
-  const txt = el.textContent, alt = 100 / NF;
-  el.innerHTML = `<span class="sr">${txt}</span><span class="fx" aria-hidden="true">${Array.from({ length: NF }, (_, i) =>
-    `<span class="fatia" style="clip-path:inset(${i ? i * alt : -30}% -5% ${i < NF - 1 ? 100 - (i + 1) * alt - 0.6 : -30}% -5%)">${txt}</span>`).join('')}</span>`;
-  el._f = $$('.fatia', el); el._on = null;
-  if (!reduzir) gsap.set(el._f, { xPercent: (i) => (i % 2 ? 108 : -108) });
+// ---------- Som: só existe depois do primeiro clique no botão ----------
+let som = null;
+const soar = (nome, op) => som?.efeito(nome, op);
+const botaoSom = $('.topo__som');
+botaoSom.addEventListener('click', async () => {
+  som ??= (await import('./som.js')).criarSom();
+  if (som.ligado) som.desligar(); else await som.ligar();
+  botaoSom.setAttribute('aria-pressed', som.ligado);
 });
-function tocar(el, on) {
-  if (el._on === on) return; el._on = on;
-  if (reduzir) { el.style.visibility = on ? '' : 'hidden'; return; }
-  el.classList.remove('inteiro');
-  gsap.to(el._f, { onComplete: () => el.classList.toggle('inteiro', on), xPercent: on ? 0 : (i) => (i % 2 ? -108 : 108), duration: on ? 1.15 : 0.6, ease: on ? 'expo.out' : 'power3.in', stagger: { each: 0.055, from: on ? 'start' : 'end' }, overwrite: true });
-}
-function abrir(el) {
-  if (el._on || reduzir) return; el._on = true;
-  gsap.timeline().fromTo(el.firstElementChild, { '--a': 0, '--b': 1 }, { '--a': 100, duration: 0.5, ease: 'power3.inOut' }).to(el.firstElementChild, { '--b': 0, duration: 0.6, ease: 'power3.inOut' });
-}
-const olho = new IntersectionObserver((es) => es.forEach((e) => {
-  if (e.target.hasAttribute('data-barra')) { if (e.isIntersecting) abrir(e.target); }
-  else if (e.isIntersecting) tocar(e.target, true); else if (!reduzir && e.target._on) { e.target._on = false; e.target.classList.remove('inteiro'); gsap.set(e.target._f, { xPercent: (i) => (i % 2 ? 108 : -108), overwrite: true }); }
-}), { threshold: 0.35 });
-$$('[data-faixas]:not([data-faixas=manual]),section:not(.inicio) [data-barra]').forEach((e) => olho.observe(e));
 
-const FONTES = ['900 200px "Anybody Variable"', '800 200px "Grenze Gotisch Variable"', '400 200px Rye', '700 200px Silkscreen', '400 200px "Abril Fatface"', '400 200px Monoton', '400 200px "Bagel Fat One"'];
-const ctx = document.createElement('canvas').getContext('2d'), NS = 'http://www.w3.org/2000/svg', FL = 6;
-const nome = $('.nome'), letras = [];
-function montarNome() {
-  const alt = nome.clientHeight, larg = nome.clientWidth, pesos = { D: 1, A: 1.08, V: 1.08, I: 0.5 }, total = 4.66, gap = parseFloat(getComputedStyle(nome).columnGap) || 0;
-  nome.innerHTML = ''; letras.length = 0;
-  [...'DAVID'].forEach((ch, n) => {
-    const w = ((larg - gap * 4) * pesos[ch]) / total, svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', `0 0 ${w} ${alt}`); svg.setAttribute('width', w); svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = Array.from({ length: FL }, (_, i) => `<clipPath id="c${n}${i}"><rect x="0" y="${(i * alt) / FL}" width="${w}" height="${alt / FL + 1.5}"/></clipPath><g clip-path="url(#c${n}${i})"><g class="m"><text fill="#f3f6f8">${ch}</text></g></g>`).join('');
-    nome.append(svg); const L = { ch, w, alt, m: $$('.m', svg), tx: $$('text', svg), f: n % 3 }; letras.push(L); vestir(L, L.f);
-    svg.addEventListener('pointerenter', () => trocar(L));
-  });
+// ---------- Rolagem ----------
+let lenis = null;
+if (!reduzir) {
+  lenis = new Lenis({ lerp: 0.09 });
+  if (import.meta.env.DEV) window.__lenis = lenis;
 }
-function vestir(L, f, i = null) {
-  ctx.font = FONTES[f]; const m = ctx.measureText(L.ch), x = m.actualBoundingBoxLeft, y = m.actualBoundingBoxAscent, sx = L.w / (x + m.actualBoundingBoxRight), sy = L.alt / (y + m.actualBoundingBoxDescent);
-  (i === null ? L.tx : [L.tx[i]]).forEach((t) => { t.style.font = FONTES[f]; t.setAttribute('transform', `translate(${x * sx} ${y * sy}) scale(${sx} ${sy})`); });
+gsap.ticker.lagSmoothing(0);
+function rolar(y) {
+  const longe = Math.abs(y - scrollY) / tela.h;
+  if (lenis) lenis.scrollTo(y, { duration: Math.min(3.2, 1 + longe * 0.12), easing: (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2), lock: true });
+  else scrollTo(0, y);
 }
-function trocar(L) {
-  if (L.ocupada || reduzir) return; L.ocupada = true;
-  const f = (L.f + 1 + Math.floor(Math.random() * (FONTES.length - 1))) % FONTES.length; L.f = f;
-  const tl = gsap.timeline({ onComplete: () => { L.ocupada = false; } });
-  L.m.forEach((g, i) => { const d = i % 2 ? 1 : -1; tl.to(g, { x: d * L.w * 1.05, duration: 0.32, ease: 'power3.in', onComplete: () => vestir(L, f, i) }, i * 0.035).fromTo(g, { x: -d * L.w * 1.05 }, { x: 0, duration: 0.7, ease: 'expo.out', immediateRender: false }, i * 0.035 + 0.33); });
+function ir(hash) {
+  // No contato, o destino é o fim da cena: o sol já nasceu e o e-mail está legível.
+  const c = caixa(hash.slice(1)), y = hash === '#contato' && c ? c.topo + c.alt - tela.h : c?.topo ?? 0;
+  rolar(y);
+  history.replaceState(null, '', hash);
+  const alvo = $(hash);
+  alvo.setAttribute('tabindex', '-1');
+  alvo.focus({ preventScroll: true });
 }
+$$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); menu.open && fecharMenu(); ir(a.hash); }));
 
-const GRUPOS = [['Laravel', 'MySQL', 'Redis', 'Docker', 'Nginx', 'Linux'], ['Git', 'GitHub Actions', 'Sentry', 'Postman', 'Wireshark', 'Power BI']];
-const VISUAL = ['font:850 1em var(--ener);font-stretch:140%', 'font:700 1.12em/1 var(--gotica)', 'font:400 .9em Rye', 'font:700 .86em Silkscreen', 'font:400 .98em "Abril Fatface"', 'font:400 1em "Bagel Fat One"'];
-const fitas = $$('.fita').map((f, k) => { const h = GRUPOS[k].map((n, i) => `<span style='${VISUAL[(i + k * 2) % 6]}'>${n}</span>`).join(''); f.innerHTML = `<div>${h}</div>`.repeat(4); return { p: $$('div', f), x: 0, d: k ? 1 : -1 }; });
+// ---------- Menu do celular ----------
+const menu = $('.menu');
+function fecharMenu() { menu.close(); lenis?.start(); }
+$('.topo__menu').addEventListener('click', () => { menu.showModal(); lenis?.stop(); soar('faixa'); });
+$('.menu__fecha').addEventListener('click', fecharMenu);
+menu.addEventListener('cancel', () => lenis?.start());
 
+// ---------- Seções ----------
+const abertura = criarAbertura();
+iniciarFaixas(() => soar('faixa'));
+const nome = criarNome(() => soar('letra', { forca: 0.5 })), noite = criarNoite(), projetos = criarProjetos(), fitas = criarFitas(), rotulo = criarRotulo(), contato = criarContato(soar);
+criarLaboratorio(soar);
+noite.aoIr((y) => { soar('relogio'); rolar(y); });
+criarNeon(() => soar('clique'));
 if (!reduzir) criarChuva($('#irriga'));
 
-const ac = $('.acende'); ac.innerHTML = ac.textContent.split(' ').map((p) => `<span>${p}</span>`).join(' '); const palavras = $$('span', ac);
+const pe = $('.inicio__pe'), acende = $('.acende');
+acende.innerHTML = acende.textContent.split(' ').map((p) => `<span>${p}</span>`).join(' ');
+const palavras = $$('span', acende);
+let caixaAcende = { topo: 0, alt: 1 };
 
-const energia = $('#energia'), fa = $$('.fase--a [data-faixas]'), fb = $$('.fase--b [data-faixas]'), pars = $$('[data-par]'), telas = $$('.tela').map((el) => ({ el, sec: el.closest('section'), inv: !!el.closest('.projeto--inv') }));
-gsap.ticker.add((_, dt) => {
-  const vh = innerHeight, b = energia.getBoundingClientRect(), p = -b.top / (b.height - vh);
-  fa.forEach((e, i) => tocar(e, p > 0.1 + i * 0.05 && p < 0.53)); fb.forEach((e, i) => tocar(e, p > 0.6 + i * 0.06));
-  const a = ac.getBoundingClientRect(), q = faixa(vh * 0.88 - a.top, 0, a.height + vh * 0.3); palavras.forEach((s, i) => { s.style.opacity = 0.16 + 0.84 * faixa(q * palavras.length * 1.1, i, i + 2.5); });
-  if (reduzir) return;
-  pars.forEach((e) => { const r = e.parentElement.getBoundingClientRect(); e.style.transform = `translateX(${(r.top + r.height / 2 - vh / 2) * e.dataset.par}px)`; });
-  telas.forEach(({ el, sec, inv }) => { const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const e = 1 - faixa(r.top, 0, vh), k = faixa(-r.top, 0, r.height - vh), s = inv ? -1 : 1;
-    el.style.transform = `translate3d(${s * (1 - e) * 22}vw,${(1 - e) * 30 - k * 9}vh,${-k * 120}px) rotateY(${s * (-34 + e * 14 + k * 26)}deg) rotateX(${14 - e * 8 - k * 6}deg) rotateZ(${s * (5 - e * 3)}deg)`; });
-  const vel = lenis ? Math.abs(lenis.velocity) : 0;
-  fitas.forEach((f) => { const w = f.p[0].offsetWidth; f.x = (f.x + (0.09 + vel * 0.02) * dt) % w; f.p.forEach((e) => { e.style.transform = `translateX(${f.d < 0 ? -f.x : f.x - w}px)`; }); });
+const fases = [['.fase--a', 0.05, 0.3], ['.fase--b', 0.35, 0.53], ['.metade--frente', 0.64, 0.785], ['.metade--dentro', 0.845, 1.1]].map(([s, a, b]) => ({ el: $(s), tiras: $$(`${s} [data-faixas]`), a, b }));
+const pars = $$('[data-par]').map((el) => ({ el, k: +el.dataset.par, meio: 0 }));
+
+// "E fica bom quando": a linha do meio da tela se alarga até preencher a largura.
+const linhas = $$('.bom__lista li').map((el) => ({ el, meio: 0, k: -1 })), LARGO = innerWidth < 761 ? 100 : 138;
+function medirLinhas() {
+  const larg = $('.bom__lista').clientWidth;
+  linhas.forEach((l) => { l.el.style.cssText = `font-size:100px;font-stretch:${LARGO}%;font-weight:850;width:max-content`; });
+  const medidas = linhas.map((l) => l.el.offsetWidth);
+  linhas.forEach((l, i) => { l.el.style.cssText = `font-size:${Math.min(170, (larg / medidas[i]) * 99).toFixed(1)}px`; l.k = -1; });
+  linhas.forEach((l) => { const r = l.el.getBoundingClientRect(); l.meio = r.top + scrollY + r.height / 2; });
+}
+
+aoMedir(() => {
+  const r = acende.getBoundingClientRect();
+  caixaAcende = { topo: r.top + scrollY, alt: r.height };
+  pars.forEach((p) => { const q = p.el.parentElement.getBoundingClientRect(); p.meio = q.top + scrollY + q.height / 2; });
+  medirLinhas();
 });
 
-await Promise.race([Promise.all(FONTES.map((f) => document.fonts.load(f, 'DAVI'))), new Promise((r) => setTimeout(r, 4000))]).catch(() => {});
-montarNome();
-let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw || innerWidth > 760) { lw = innerWidth; montarNome(); } });
-if (!reduzir) {
-  letras.forEach((L, n) => gsap.from(L.m, { x: (i) => (i % 2 ? 1 : -1) * L.w * 1.05, duration: 1.3, ease: 'expo.out', delay: 0.1 + n * 0.09, stagger: 0.05 }));
-  gsap.delayedCall(0.9, () => $$('.inicio [data-barra]').forEach(abrir));
-  let v = 0; setInterval(() => { if (scrollY < innerHeight && !document.hidden) trocar(letras[[0, 3, 1, 4, 2][v++ % 5]]); }, 1100);
+function textos() {
+  const en = estado('energia'), ini = estado('inicio');
+  if (!reduzir) { const o = (1 - faixa(ini.p, 0.08, 0.34)).toFixed(3); if (pe._o !== o) { pe._o = o; pe.style.opacity = o; } }
+  fases.forEach(({ el, tiras, a, b }) => {
+    const on = en.v > 0.5 && en.p > a && en.p < b;
+    tiras.forEach((t, i) => tocar(t, on && en.p > a + i * 0.012));
+    el.classList.toggle('ligada', on);
+  });
+  if (!estado('sobre').v && !estado('laboratorio').v) return;
+  const q = faixa(tela.h * 0.88 - (caixaAcende.topo - tela.y), 0, caixaAcende.alt + tela.h * 0.3) * palavras.length * 1.1;
+  palavras.forEach((s, i) => { const o = 0.45 + 0.55 * faixa(q, i, i + 2.5); if (s._o !== o) { s._o = o; s.style.opacity = o; } });
+  if (reduzir) return;
+  pars.forEach((p) => { p.el.style.transform = `translateX(${((p.meio - tela.y - tela.h / 2) * p.k).toFixed(1)}px)`; });
+  linhas.forEach((l) => {
+    const d = Math.abs(l.meio - tela.y - tela.h * 0.5) / (tela.h * 0.4);
+    if (d > 1.6 && l.k === 0) return;
+    const k = Math.round((1 - Math.min(1, d)) ** 1.5 * 20) / 20;
+    if (k === l.k) return;
+    l.k = k;
+    l.el.style.fontStretch = `${62 + (LARGO - 62) * k}%`; l.el.style.fontWeight = Math.round(450 + 400 * k); l.el.style.opacity = 0.55 + 0.45 * k;
+  });
 }
-import('./cena.js').then(({ criarCena }) => criarCena($('#cena'), $('#luz'), { reduzir })).catch((e) => console.warn('3D indisponível', e));
+
+// ---------- Peças pesadas: carregam quando a pessoa chega perto ----------
+const perto = (el, carregar) => {
+  const olho = new IntersectionObserver(([e]) => { if (e.isIntersecting) { olho.disconnect(); carregar().catch((err) => console.warn('Peça indisponível:', err)); } }, { rootMargin: '120% 0px' });
+  olho.observe(el);
+};
+// O laço e o quadro entram sozinhos quando os arquivos deles existirem em src/.
+const emObra = import.meta.glob(['./laco.js', './quadro.js']);
+let vidro = null;
+perto($('#irriga'), async () => { vidro = (await import('./vidro.js')).criarVidro($('.tela__vidro'), $('#irriga .tela img'), { reduzir }); });
+// O laço avisa o som duas vezes por arremesso (ida e estalo); o buffer já tem as duas embutidas numa só.
+perto($('#nogueira'), async () => { (await emObra['./laco.js']?.())?.criarLaco($('.laco'), { reduzir, alvo: $('.marca--nogueira'), aoSoar: (nome, o) => o.momento === 'arremesso' && soar(nome, o) }); });
+perto($('#quadro'), async () => { (await emObra['./quadro.js']?.())?.criarQuadro($('.bolso__quadro'), { reduzir, aoSoar: soar }); });
+perto($('.arko'), async () => { (await import('./arco.js')).criarArco($('.arko__jogo'), { reduzir, aoSoar: soar }); });
+
+// ---------- Um relógio só: rolagem, página, 3D ----------
+const luz = criarLuz($('#luz'));
+if (!luz) document.documentElement.classList.add('semluz');
+let cena = null;
+gsap.ticker.add((t, ms) => {
+  lenis?.raf(t * 1000);
+  const dt = Math.min(ms / 1000, 0.05), vel = Math.abs(lenis?.velocity ?? 0);
+  tela.y = scrollY;
+  const f = noite();
+  nome.quadro(dt); textos(); projetos(); fitas(dt, vel); rotulo(); contato();
+  const agua = estado('irriga');
+  vidro?.secar(agua.v ? faixa(agua.p, 0.05, 0.24) : 0);
+  if (som?.ligado) {
+    som.noite(f);
+    som.cena('lata', Math.max(estado('energia').v * 0.8, estado('contato').v * 0.3)); som.cena('chuva', agua.v);
+    som.cena('western', estado('nogueira').v); som.cena('servidor', Math.max(estado('fuel').v, estado('quadro').v));
+  }
+  cena?.();
+});
+vigiar(() => lenis?.resize());
+
+import('./cena.js').then(({ criarCena }) => criarCena($('#cena'), luz)).then((q) => { cena = q; }).catch((e) => console.warn('3D indisponível:', e));
+
+// ---------- Entrada ----------
+let prontas = 0;
+await Promise.race([
+  Promise.all(FONTES.map((f) => document.fonts.load(f, 'DAVI').finally(() => { prontas++; abertura.avanco(prontas / (FONTES.length + 1)); }))),
+  new Promise((r) => { setTimeout(r, 4000); }),
+]).catch(() => {});
+nome.montar();
+abertura.avanco(1);
+abertura.abrir(() => { nome.entrar(); soar('faixa'); gsap.delayedCall(0.75, () => $$('.inicio [data-barra]').forEach(abrir)); });
+if (location.hash && $(location.hash)) requestAnimationFrame(() => ir(location.hash));
